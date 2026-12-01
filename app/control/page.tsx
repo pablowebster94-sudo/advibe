@@ -7,24 +7,22 @@ type Charge = { id:string; clientId:string; period:string; amount:number; paid:n
 type Production = { id:string; clientId:string; title:string; type:string; status:string; due:string; recordDate?:string; publishDate?:string };
 
 const initialClients:Client[] = [
-  {id:"CLI-0001",name:"Kamauto",monthly:200,day:2,status:"ACTIVO",production:8,notes:"ENTREGABLES MENSUALES: 5 reels + 15 respuestas en TikTok (equivalen a 8 reels). Visitas a Cuenca: 2 veces por semana. Próximo cobro: $200 el 2 de noviembre."},
-  {id:"CLI-0002",name:"Muebles Ideal",monthly:200,day:"15 y 30",status:"ACTIVO",production:8,notes:"ENTREGABLES MENSUALES: 8 videos. Octubre: $100 el 15 y $100 el 30."},
-  {id:"CLI-0003",name:"Paola Miguitama",monthly:100,day:5,status:"ACTIVO",production:5,notes:"ENTREGABLES MENSUALES: 5 reels. Mensualidad actual $100. Octubre: abonó $50; faltan $50."},
-  {id:"CLI-0004",name:"Club Santa Bárbara",monthly:200,day:"9/10",status:"ACTIVO",production:8,notes:"ENTREGABLES MENSUALES: 4 reels para Cuenca y 4 reels para Gualaceo (8 en total). Octubre: abonó $100; faltan $50 de Cuenca y $50 de Gualaceo. Quedan entregas pendientes."},
-  {id:"CLI-0005",name:"AM Motorsport",monthly:150,day:14,status:"ACTIVO",production:6,notes:"ENTREGABLES MENSUALES: 6 reels/videos. Mensualidad $150; cobro de octubre: 14 de octubre."},
-  {id:"CLI-0006",name:"CETAD San Lucas",monthly:150,day:"Por definir",status:"ACTIVO",production:6,notes:"ENTREGABLES MENSUALES: 6 videos. Mensualidad actual $150. Octubre: abonó $75; faltan $75."},
-  {id:"CLI-0007",name:"Roxis Joyería",monthly:150,day:28,status:"ACTIVO",production:6,notes:"ENTREGABLES MENSUALES: 6 reels + gestión de campañas publicitarias. Mensualidad $150. Octubre: abonó $75; faltan $75. Pago habitual: día 28."},
+  {id:"CLI-0101",name:"Muebles Ideal (Gualaceo + Montecristi)",monthly:200,day:8,status:"ACTIVO",production:8,notes:"Mensualidad $200. Pago habitual: día 8. Producción mensual: 8 (según la última columna de la hoja proporcionada)."},
+  {id:"CLI-0102",name:"Muebles Ideal Libertad",monthly:100,day:5,status:"ACTIVO",production:5,notes:"Mensualidad $100. Pago habitual: día 5. Producción mensual: 5 (según la última columna de la hoja proporcionada)."},
+  {id:"CLI-0103",name:"Paola Amiguita",monthly:100,day:5,status:"ACTIVO",production:5,notes:"Mensualidad $100. Pago habitual: día 5. Producción mensual: 5 (según la última columna de la hoja proporcionada)."},
+  {id:"CLI-0104",name:"AM Motorsport",monthly:150,day:"Por definir",status:"ACTIVO",production:0,notes:"Mensualidad $150. Fecha de pago por definir; producción mensual por definir."},
+  {id:"CLI-0105",name:"Frigo Carnes",monthly:150,day:"Por definir",status:"ACTIVO",production:0,notes:"Mensualidad $150. Fecha de pago y producción mensual por definir."},
+  {id:"CLI-0106",name:"CETAD San Lucas",monthly:150,day:"Por definir",status:"ACTIVO",production:0,notes:"Mensualidad $150. Fecha de pago y producción mensual por definir."},
+  {id:"CLI-0107",name:"Étika",monthly:250,day:8,status:"ACTIVO",production:8,notes:"Mensualidad $250. Pago habitual: día 8. Producción mensual: 8 (según la última columna de la hoja proporcionada)."},
 ];
 const initialCharges:Charge[] = [
-  {id:"COB-2026-11-01",clientId:"CLI-0001",period:"2026-11",amount:200,paid:0,due:"2026-11-02"},
-  {id:"COB-2026-10-02A",clientId:"CLI-0002",period:"2026-10",amount:100,paid:0,due:"2026-10-15"},
-  {id:"COB-2026-10-02B",clientId:"CLI-0002",period:"2026-10",amount:100,paid:0,due:"2026-10-30"},
-  {id:"COB-2026-10-03",clientId:"CLI-0003",period:"2026-10",amount:100,paid:50,due:"2026-10-05"},
-  {id:"COB-2026-10-04A",clientId:"CLI-0004",period:"2026-10",amount:100,paid:50,due:"2026-10-09"},
-  {id:"COB-2026-10-04B",clientId:"CLI-0004",period:"2026-10",amount:100,paid:50,due:"2026-10-10"},
-  {id:"COB-2026-10-06",clientId:"CLI-0006",period:"2026-10",amount:150,paid:75,due:"Por definir"},
-  {id:"COB-2026-10-05",clientId:"CLI-0005",period:"2026-10",amount:150,paid:0,due:"2026-10-14"},
-  {id:"COB-2026-10-07",clientId:"CLI-0007",period:"2026-10",amount:150,paid:75,due:"2026-10-28"},
+  {id:"COB-2026-12-0101",clientId:"CLI-0101",period:"2026-12",amount:200,paid:0,due:"2026-12-08"},
+  {id:"COB-2026-12-0102",clientId:"CLI-0102",period:"2026-12",amount:100,paid:0,due:"2026-12-05"},
+  {id:"COB-2026-12-0103",clientId:"CLI-0103",period:"2026-12",amount:100,paid:0,due:"2026-12-05"},
+  {id:"COB-2026-12-0104",clientId:"CLI-0104",period:"2026-12",amount:150,paid:0,due:"Por definir"},
+  {id:"COB-2026-12-0105",clientId:"CLI-0105",period:"2026-12",amount:150,paid:0,due:"Por definir"},
+  {id:"COB-2026-12-0106",clientId:"CLI-0106",period:"2026-12",amount:150,paid:0,due:"Por definir"},
+  {id:"COB-2026-12-0107",clientId:"CLI-0107",period:"2026-12",amount:250,paid:0,due:"2026-12-08"},
 ];
 const initialProduction:Production[] = [
   {id:"PRD-0001",clientId:"CLI-0001",title:"Kamauto — Reel #1",type:"REEL",status:"PUBLICADO",due:"2026-09-02",publishDate:"2026-09-02"},
@@ -54,7 +52,7 @@ export default function ControlPage(){
       const saved=localStorage.getItem("advibe-control-v2");
       // Cargar localStorage tras el montaje es intencional (evita desajustes de hidratación).
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      if(saved){const x=JSON.parse(saved); if(x.clients)setClients(x.clients.map((c:Client)=>{const seed=initialClients.find(s=>s.id===c.id);return seed?{...c,monthly:seed.monthly,day:seed.day,production:seed.production,notes:seed.notes}:c;}));if(x.charges)setCharges(x.charges);if(x.production)setProduction(x.production);}
+      if(saved){const x=JSON.parse(saved); if(x.clients){const migrated=x.clients.map((c:Client)=>{const seed=initialClients.find(s=>s.id===c.id);return seed?{...c,name:seed.name,monthly:seed.monthly,day:seed.day,production:seed.production,notes:seed.notes,status:seed.status}:c;});const archivedNames=["Kamauto","Muebles Ideal","Paola Miguitama","Club Santa Bárbara","Roxis Joyería"];const archived=migrated.map((c:Client)=>archivedNames.includes(c.name)?{...c,status:"INACTIVO"}:c);const missing=initialClients.filter(seed=>!archived.some((c:Client)=>c.id===seed.id));setClients([...archived,...missing]);}if(x.charges){const merged=[...x.charges];initialCharges.forEach(seed=>{if(!merged.some((c:Charge)=>c.id===seed.id))merged.push(seed);});setCharges(merged);}if(x.production)setProduction(x.production);}
     } catch {}
     setReady(true);
   },[]);
