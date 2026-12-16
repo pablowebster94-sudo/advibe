@@ -83,7 +83,7 @@ export default function Pricing() {
                     <li key={detail} className="flex gap-3 text-sm leading-6 text-slate-300"><span className="font-bold text-lime-300">✓</span><span>{detail}</span></li>
                   ))}
                 </ul>
-                <a href={`https://wa.me/593984966335?text=${encodeURIComponent("Hola, quiero información del plan " + plan.name + " de AdVibe. Modalidad: " + (quarterly ? "trimestral" : "mensual") + ". Precio mensual: $" + amount + " más IVA.")}`} target="_blank" rel="noreferrer" className={`mt-7 inline-flex items-center justify-center rounded-full px-5 py-4 text-sm font-semibold transition hover:-translate-y-0.5 ${plan.featured ? "bg-lime-400 text-[#07101a] hover:bg-lime-300" : "border border-white/15 bg-white/[0.04] text-white hover:border-lime-300/50 hover:text-lime-300"}`}>Me interesa <span className="ml-2">↗</span></a>
+                <a href="/diagnostico" className={`mt-7 inline-flex items-center justify-center rounded-full px-5 py-4 text-sm font-semibold transition hover:-translate-y-0.5 ${plan.featured ? "bg-lime-400 text-[#07101a] hover:bg-lime-300" : "border border-white/15 bg-white/[0.04] text-white hover:border-lime-300/50 hover:text-lime-300"}`}>Solicitar diagnóstico <span className="ml-2">↗</span></a>
               </article>
             );
           })}
@@ -106,7 +106,7 @@ export default function Pricing() {
                 <ul className="mt-7 flex-1 space-y-4">
                   {item.details.map((detail) => <li key={detail} className="flex gap-3 text-sm leading-6 text-slate-300"><span className="font-bold text-lime-300">▪</span>{detail}</li>)}
                 </ul>
-                <a href={`https://wa.me/593984966335?text=${encodeURIComponent("Hola, quiero cotizar el servicio de video " + item.name + " de AdVibe.")}`} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center justify-center rounded-full bg-lime-400 px-5 py-4 text-sm font-semibold text-[#07101a] transition hover:bg-lime-300">Cotizar <span className="ml-2">↗</span></a>
+                <a href="/diagnostico" className="mt-8 inline-flex items-center justify-center rounded-full bg-lime-400 px-5 py-4 text-sm font-semibold text-[#07101a] transition hover:bg-lime-300">Solicitar diagnóstico <span className="ml-2">↗</span></a>
               </article>
             ))}
           </div>

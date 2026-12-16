@@ -8,7 +8,7 @@ export default function FAQSection() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-lime-300/90">Preguntas frecuentes</p>
           <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-[-0.045em] text-white sm:text-5xl">Antes de empezar, resolvamos tus dudas.</h2>
           <p className="mt-5 max-w-md text-base leading-7 text-slate-400">Conoce cómo trabajamos, qué podemos integrar y cuál puede ser el siguiente paso para tu negocio.</p>
-          <a href="/diagnostico" className="mt-8 inline-flex items-center rounded-full border border-lime-300/40 px-5 py-3 text-sm font-semibold text-lime-300 transition hover:bg-lime-300/10">Solicitar diagnóstico <span className="ml-2">↗</span></a>
+          <a href="/diagnostico" className="mt-8 inline-flex items-center rounded-full border border-lime-300/40 px-5 py-3 text-sm font-semibold text-lime-300 transition hover:bg-lime-300/10">Solicitar diagnóstico gratuito <span className="ml-2">↗</span></a>
         </div>
         <div className="divide-y divide-white/10 border-y border-white/10">
           {faq.map((item, index) => (
