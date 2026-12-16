@@ -7,9 +7,9 @@ import EventButton from "@/components/EventButton";
 const navLinks = [
   { label: "Servicios", href: "#servicios" },
   { label: "Soluciones", href: "#soluciones" },
-  { label: "Casos", href: "#portafolio" },
+  { label: "Casos reales", href: "#portafolio" },
   { label: "Proceso", href: "#proceso" },
-  { label: "Diagnóstico", href: "#contacto" },
+  { label: "Contacto", href: "#contacto" },
 ];
 
 const socials = [
@@ -48,7 +48,7 @@ export default function Navbar() {
           <button type="button" aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} aria-controls="advibe-mobile-menu" onClick={() => setMenuOpen((open) => !open)} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white transition hover:border-lime-300/40 hover:text-lime-300 md:hidden">
             <span className="text-xl leading-none" aria-hidden="true">{menuOpen ? "×" : "☰"}</span>
           </button>
-          <EventButton href="#contacto" eventName="navbar_diagnostic_cta" eventParams={{ source: "navbar" }} leadOnClick className="inline-flex items-center justify-center rounded-full border border-lime-300/60 bg-transparent px-4 py-3 text-xs font-semibold text-lime-300 transition duration-300 ease-out transform-gpu hover:-translate-y-0.5 hover:border-lime-300 hover:bg-lime-300/10 hover:text-lime-200 sm:px-7 sm:text-sm"><span className="sm:hidden">Diagnóstico</span><span className="hidden sm:inline">Analizar mi negocio</span></EventButton>
+          <EventButton href="/diagnostico" eventName="navbar_diagnostic_cta" eventParams={{ source: "navbar" }} leadOnClick className="inline-flex items-center justify-center rounded-full border border-lime-300/60 bg-transparent px-4 py-3 text-xs font-semibold text-lime-300 transition duration-300 ease-out transform-gpu hover:-translate-y-0.5 hover:border-lime-300 hover:bg-lime-300/10 hover:text-lime-200 sm:px-7 sm:text-sm"><span className="sm:hidden">Diagnóstico</span><span className="hidden sm:inline">Solicitar diagnóstico</span></EventButton>
         </div>
       </div>
       {menuOpen && (
