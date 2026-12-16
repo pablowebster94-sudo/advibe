@@ -7,7 +7,7 @@ const projects = [
   { number: "01", title: "AM Motorsport", sector: "Automotriz", work: "Contenido + Publicidad", description: "Dirección audiovisual y contenido comercial para el lanzamiento del Polaris Slingshot Roush Edition.", image: "/videos/am-mini-cooper.jpg", slug: "am-motorsport" },
   { number: "02", title: "United Kingdom English Academy", sector: "Educación", work: "Contenido + Meta Ads", description: "Creatividad y campañas para comunicar una oferta y llevar potenciales estudiantes a conversación.", image: "/videos/aa-school.jpg", slug: "uk-english-academy" },
   { number: "03", title: "Kamauto", sector: "Automotriz", work: "Fotografía + Video", description: "Contenido visual comercial para comunicar vehículos y productos con una estética consistente.", image: "/videos/kamauto.jpg", slug: "kamauto" },
-  { number: "04", title: "Muebles Ideal", sector: "Retail", work: "Foto + Video + Contenido", description: "Contenido comercial para presentar producto y fortalecer la comunicación digital.", image: "/videos/muebles.jpg", slug: "muebles-ideal" },
+  { number: "04", title: "Muebles Ideal", sector: "Retail", work: "Foto + Video + Meta Ads", description: "Contenido comercial y campañas de mensajes: en La Libertad, 120 conversaciones a USD 0,25 cada una.", image: "/videos/muebles.jpg", slug: "muebles-ideal" },
 ];
 
 export default function Portfolio() {

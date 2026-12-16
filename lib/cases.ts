@@ -46,12 +46,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "muebles-ideal", number: "04", client: "Muebles Ideal", sector: "Retail",
-    services: ["Fotografía", "Video", "Contenido"],
+    services: ["Fotografía", "Video", "Contenido", "Meta Ads"],
     title: "Mostrar producto para hacerlo deseable.",
     summary: "Contenido comercial para presentar productos y fortalecer la comunicación digital de la marca.",
     challenge: "Transformar productos físicos en contenido capaz de comunicar calidad, estilo y valor a través de canales digitales.",
     solution: "Fotografía de producto, videos cortos y planificación de piezas para una comunicación más consistente.",
-    outcome: "Una biblioteca de contenido reutilizable para redes, promociones y comunicación comercial.",
+    outcome: "Una campaña de mensajes a WhatsApp en La Libertad generó 120 conversaciones a USD 0,25 cada una, con contenido reutilizable para redes y promociones.",
     featured: true, accent: "from-amber-200/20 via-yellow-500/10 to-transparent",
   },
   {

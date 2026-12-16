@@ -12,26 +12,22 @@ const production = [
   {
     name: "Básico",
     subtitle: "Video ocasional o Reel promocional",
-    price: "$70",
     details: ["1 locación", "Hasta aproximadamente 1 minuto", "Grabación en 4K", "Edición básica", "1 ronda de ajustes"],
   },
   {
     name: "Promocional",
     subtitle: "Video turístico o promocional",
-    price: "$180",
     featured: true,
     details: ["Varias locaciones", "Guion simple", "Música con licencia", "Edición profesional + color", "2 rondas de ajustes"],
   },
   {
     name: "Producción",
     subtitle: "Videoclip o producción completa",
-    price: "$350",
     details: ["Concepto y guion", "Equipo completo", "Edición avanzada + efectos", "Colorización profesional", "Grabación en 4K"],
   },
   {
     name: "Transmisión en vivo",
     subtitle: "Charlas, cursos, misas y ruedas de prensa",
-    price: "$150",
     details: ["1 cámara + operador", "Micrófono DJI", "Iluminación", "Transmisión a 1 plataforma", "Grabación entregada"],
   },
 ];
@@ -93,7 +89,7 @@ export default function Pricing() {
 
         <div id="produccion-audiovisual" className="mt-28">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-lime-300/90">Producción por proyecto</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-lime-300/90">Producción por proyecto · cotización a medida</p>
             <h3 className="mt-4 text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">Videos que dejan huella.</h3>
             <p className="mt-5 text-base leading-7 text-slate-400 sm:text-lg">Videos turísticos, videoclips y piezas promocionales, grabados en 4K con edición profesional.</p>
           </div>
@@ -103,7 +99,7 @@ export default function Pricing() {
                 {item.featured && <span className="mb-5 w-fit rounded-sm bg-lime-300 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-[#07101a]">Popular</span>}
                 <h4 className="text-2xl font-semibold text-white">{item.name}</h4>
                 <p className="mt-2 text-sm text-slate-400">{item.subtitle}</p>
-                <p className="mt-7 text-5xl font-bold tracking-[-0.06em] text-lime-300">{item.price}</p>
+                <p className="mt-7 text-sm font-semibold uppercase tracking-[0.18em] text-lime-300">Cotización a medida</p>
                 <ul className="mt-7 flex-1 space-y-4">
                   {item.details.map((detail) => <li key={detail} className="flex gap-3 text-sm leading-6 text-slate-300"><span className="font-bold text-lime-300">▪</span>{detail}</li>)}
                 </ul>
@@ -111,7 +107,7 @@ export default function Pricing() {
               </article>
             ))}
           </div>
-          <p className="mt-7 text-center text-xs leading-6 text-slate-500">Precios base referenciales. La cotización final depende de duración, locaciones y complejidad. IVA no incluido.</p>
+          <p className="mt-7 text-center text-xs leading-6 text-slate-500">Cada producción se cotiza según duración, locaciones y complejidad. IVA no incluido.</p>
         </div>
       </div>
     </section>
