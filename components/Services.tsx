@@ -54,8 +54,8 @@ export default function Services() {
                   </li>
                 ))}
               </ul>
-              <a href={`https://wa.me/593984966335?text=${encodeURIComponent(group.whatsapp)}`} target="_blank" rel="noreferrer" className="mt-9 inline-flex w-fit items-center text-sm font-semibold text-lime-300 transition hover:text-lime-200">
-                Cotizar servicio <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
+              <a href="/diagnostico" className="mt-9 inline-flex w-fit items-center text-sm font-semibold text-lime-300 transition hover:text-lime-200">
+                Solicitar diagnóstico <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
               </a>
             </article>
           ))}
@@ -66,7 +66,7 @@ export default function Services() {
             <p className="font-semibold text-white">¿Tienes un proyecto específico?</p>
             <p className="mt-1 text-sm leading-6 text-slate-400">Transmisiones en vivo, aplicaciones y proyectos especiales se cotizan según sus requerimientos.</p>
           </div>
-          <a href={`https://wa.me/593984966335?text=${encodeURIComponent("Hola, quiero conversar sobre un proyecto especial con AdVibe.")}`} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-full bg-lime-400 px-5 py-3 text-sm font-semibold text-[#07101a] transition hover:bg-lime-300">Cuéntanos tu idea ↗</a>
+          <a href="/diagnostico" className="inline-flex shrink-0 items-center justify-center rounded-full bg-lime-400 px-5 py-3 text-sm font-semibold text-[#07101a] transition hover:bg-lime-300">Solicitar diagnóstico ↗</a>
         </div>
       </div>
     </section>
