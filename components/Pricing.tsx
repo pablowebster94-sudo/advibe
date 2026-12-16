@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const plans = [
   { name: "Inicial", audience: "Para marcas que están arrancando", monthly: 99, featured: false, channels: "Facebook e Instagram", deliverables: ["8 diseños / imágenes al mes", "2 Reels al mes", "4 historias al mes", "Community management ligero (3 veces por semana)", "Estrategia base de contenido", "Reporte de métricas mensual"] },
-  { name: "Crecimiento", audience: "Para negocios que quieren generar más oportunidades", monthly: 180, featured: true, channels: "Facebook, Instagram y TikTok", deliverables: ["12 diseños / imágenes al mes", "6 Reels al mes", "8 historias al mes", "Community management diario: respuesta a comentarios y mensajes", "Estrategia mensual de contenido", "Configuración y gestión de campañas Meta Ads", "Reporte de métricas mensual"] },
+  { name: "Crecimiento", audience: "Para negocios que quieren generar más oportunidades", monthly: 180, featured: false, channels: "Facebook, Instagram y TikTok", deliverables: ["12 diseños / imágenes al mes", "6 Reels al mes", "8 historias al mes", "Community management diario: respuesta a comentarios y mensajes", "Estrategia mensual de contenido", "Configuración y gestión de campañas Meta Ads", "Reporte de métricas mensual"] },
   { name: "Profesional", audience: "Para marcas consolidadas que buscan crecer", monthly: 280, featured: false, channels: "Facebook, Instagram, TikTok + 1 red adicional", deliverables: ["16 diseños / imágenes al mes", "8 Reels al mes", "12 historias al mes", "Community management completo + engagement", "Estrategia mensual y reunión de seguimiento", "Gestión y optimización de campañas Meta Ads", "Reporte de métricas quincenal"] },
 ];
 
@@ -44,9 +44,10 @@ export default function Pricing() {
       <div className="pointer-events-none absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full border border-lime-300/[0.08]" />
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-lime-300/90">Planes de gestión de redes</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-lime-300/90">Planes de gestión de redes y contenido</p>
           <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">Una presencia digital a la altura de tu marca.</h2>
-          <p className="mt-5 text-base leading-7 text-slate-400 sm:text-lg">Contenido, estrategia y publicidad digital para que tu marca se comunique mejor y genere oportunidades comerciales.</p>
+          <p className="mt-5 text-base leading-7 text-slate-400 sm:text-lg">Para negocios que necesitan publicar con constancia: contenido, estrategia y atención de tu comunidad cada mes.</p>
+          <p className="mt-4 text-sm leading-6 text-slate-500">¿Buscas captar clientes y no solo publicar? Mira las <a href="#soluciones" className="font-semibold text-lime-300 hover:text-lime-200">soluciones de captación</a>.</p>
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
