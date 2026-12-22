@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import SectionHeading from "@/components/ui/SectionHeading";
 import EventButton from "@/components/EventButton";
+import Reveal from "@/components/motion/Reveal";
 
 const projects = [
   { number: "01", title: "AM Motorsport", sector: "Automotriz", work: "Contenido + Publicidad", description: "Dirección audiovisual y contenido comercial para el lanzamiento del Polaris Slingshot Roush Edition.", image: "/videos/am-mini-cooper.jpg", slug: "am-motorsport" },
@@ -48,32 +49,35 @@ export default function Portfolio() {
             <h3 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">Experiencias digitales que también hablan por tu marca.</h3>
             <p className="mt-5 text-base leading-7 text-slate-400 sm:text-lg">Estos son sitios reales desarrollados por AdVibe. Explora cada proyecto y visita su versión publicada.</p>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {[
-              { name: "Paola Miguitama", type: "Marca personal · Sitio web", url: "https://paolamiguitama.com", initials: "PM", style: "from-rose-950 via-stone-900 to-black" },
-              { name: "Étika", type: "Sitio web · Marca", url: "https://etika-rho.vercel.app", initials: "É", style: "from-emerald-950 via-slate-900 to-black" },
-              { name: "AM Motorsport", type: "Automotriz · Sitio web", url: "https://am-motorsport.advibeagencia.com", initials: "AM", style: "from-red-950 via-zinc-900 to-black" },
-              { name: "Melanie González Joyería", type: "Joyería · Tienda digital", url: "https://melany-gonzalez-joyeria.vercel.app", initials: "MG", style: "from-amber-950 via-stone-900 to-black" },
-              { name: "G3L Handyman Solutions", type: "Servicios · EE. UU. · Sitio web", url: "https://g3l-handyman.vercel.app", initials: "G3L", style: "from-sky-950 via-slate-900 to-black" },
-              { name: "AUREA", type: "Invitaciones digitales · Sitio web", url: "https://aurea.advibeagencia.com", initials: "AU", style: "from-yellow-950 via-stone-900 to-black" },
-              { name: "JC's Landscape & Masonry Design", type: "Paisajismo · EE. UU. · Demo de sitio", url: "https://jc-landscape-demo.advibeagencia.com", initials: "JC", style: "from-green-950 via-zinc-900 to-black" },
-            ].map((site) => (
-              <a key={site.name} href={site.url} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.025] transition duration-300 hover:-translate-y-1 hover:border-lime-300/40">
-                <div className={`relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-gradient-to-br ${site.style}`}>
-                  <div className="absolute inset-5 rounded-xl border border-white/15 bg-black/20 shadow-2xl backdrop-blur-sm transition duration-500 group-hover:scale-[1.03]">
-                    <div className="flex h-7 items-center gap-1.5 border-b border-white/10 px-3"><i className="h-1.5 w-1.5 rounded-full bg-white/30" /><i className="h-1.5 w-1.5 rounded-full bg-white/20" /><i className="h-1.5 w-1.5 rounded-full bg-white/20" /><span className="ml-2 h-1.5 w-1/3 rounded-full bg-white/10" /></div>
-                    <div className="flex h-[calc(100%-1.75rem)] flex-col items-center justify-center">
-                      <span className="text-5xl font-semibold tracking-[-0.06em] text-white/90 sm:text-6xl">{site.initials}</span>
-                      <span className="mt-3 h-1 w-12 rounded-full bg-lime-300/80" />
+              { name: "Paola Miguitama", type: "Marca personal · Sitio web", url: "https://paolamiguitama.com", host: "paolamiguitama.com", image: "/images/webs/paola-miguitama.jpg" },
+              { name: "Étika", type: "Tableros de melamina · Sitio web", url: "https://etika-rho.vercel.app", host: "etika-rho.vercel.app", image: "/images/webs/etika.jpg" },
+              { name: "AM Motorsport", type: "Automotriz · Sitio web", url: "https://am-motorsport.advibeagencia.com", host: "am-motorsport.advibeagencia.com", image: "/images/webs/am-motorsport.jpg" },
+              { name: "Melany González Joyería", type: "Joyería · Tienda digital", url: "https://melany-gonzalez-joyeria.vercel.app", host: "melany-gonzalez-joyeria.vercel.app", image: "/images/webs/melany-gonzalez.jpg" },
+              { name: "AUREA", type: "Invitaciones digitales · Sitio web", url: "https://aurea.advibeagencia.com", host: "aurea.advibeagencia.com", image: "/images/webs/aurea.jpg" },
+              { name: "G3L Handyman Solutions", type: "Servicios · EE. UU. · Demo de sitio", url: "https://g3l-handyman.vercel.app", host: "g3l-handyman.vercel.app", image: "/images/webs/g3l-handyman.jpg" },
+              { name: "JC's Landscape & Masonry Design", type: "Paisajismo · EE. UU. · Demo de sitio", url: "https://jc-landscape-demo.advibeagencia.com", host: "jc-landscape-demo.advibeagencia.com", image: "/images/webs/jc-landscape.jpg" },
+            ].map((site, index) => (
+              <Reveal key={site.name} delay={(index % 3) * 0.1} className="flex">
+              <a href={site.url} target="_blank" rel="noreferrer" className="group flex w-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.025] transition duration-500 hover:-translate-y-2 hover:border-lime-300/40 hover:shadow-[0_30px_80px_-40px_rgba(120,217,79,.35)]">
+                <div className="p-4 pb-0">
+                  <div className="overflow-hidden rounded-t-xl border border-b-0 border-white/10 bg-[#0d1117]">
+                    <div className="flex h-8 items-center gap-1.5 border-b border-white/10 px-3">
+                      <i className="h-2 w-2 rounded-full bg-[#ff5f57]" /><i className="h-2 w-2 rounded-full bg-[#febc2e]" /><i className="h-2 w-2 rounded-full bg-[#28c840]" />
+                      <span className="ml-3 truncate rounded-md bg-white/[0.06] px-3 py-0.5 text-[10px] text-slate-400">{site.host}</span>
+                    </div>
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <Image src={site.image} alt={`Portada del sitio de ${site.name}, desarrollado por AdVibe`} fill sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-cover object-top transition duration-700 group-hover:scale-[1.06]" />
                     </div>
                   </div>
-                  <span className="absolute bottom-5 right-6 text-[9px] font-semibold uppercase tracking-[0.3em] text-white/45">Sitio desarrollado por AdVibe</span>
                 </div>
-                <div className="flex items-center justify-between gap-4 p-6">
+                <div className="flex items-center justify-between gap-4 border-t border-white/10 p-6">
                   <div><h4 className="text-lg font-semibold text-white">{site.name}</h4><p className="mt-1 text-sm text-slate-500">{site.type}</p></div>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 text-lime-300 transition group-hover:border-lime-300 group-hover:bg-lime-300 group-hover:text-slate-950">↗</span>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 text-lime-300 transition group-hover:rotate-45 group-hover:border-lime-300 group-hover:bg-lime-300 group-hover:text-slate-950">↗</span>
                 </div>
               </a>
+              </Reveal>
             ))}
           </div>
         </div>

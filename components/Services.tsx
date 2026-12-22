@@ -1,11 +1,15 @@
-const groups = [
+import Reveal from "@/components/motion/Reveal";
+
+type Group = { eyebrow: string; title: string; description: string; items: string[]; price: string; per: string; whatsapp: string; featured?: boolean; cta?: string; href?: string };
+
+const groups: Group[] = [
   {
     eyebrow: "Implementación",
     title: "Arranque de Captación",
     description: "Dejamos lista la base para que tu negocio empiece a captar clientes con anuncios y WhatsApp.",
     items: [],
     price: "USD 390",
-    per: "",
+    per: "implementación",
     whatsapp: "Hola, quiero información del Arranque de Captación de AdVibe.",
   },
   {
@@ -15,6 +19,7 @@ const groups = [
     items: ["Menús de opciones para tus clientes", "Respuestas automáticas a preguntas frecuentes"],
     price: "",
     per: "",
+    cta: "Consultar",
     whatsapp: "Hola, quiero información del asistente de WhatsApp de AdVibe.",
   },
   {
@@ -22,8 +27,10 @@ const groups = [
     title: "Planes de redes y contenido",
     description: "Diseños, reels, historias, community management y reportes para que tu marca publique con estrategia.",
     items: ["Inicial, Crecimiento y Profesional", "Facebook, Instagram y TikTok", "Gestión de campañas Meta Ads desde el plan Crecimiento"],
-    price: "Desde USD 99",
+    price: "USD 99 · 180 · 280",
     per: "/mes",
+    cta: "Ver planes",
+    href: "#planes",
     whatsapp: "Hola, quiero información de los planes de redes de AdVibe.",
   },
   {
@@ -31,8 +38,9 @@ const groups = [
     title: "Sistema Integral",
     description: "Contenido, Meta Ads, web y automatización trabajando juntos, con seguimiento cercano.",
     items: ["Para empresas que quieren todo en un mismo sistema"],
-    price: "USD 690",
-    per: "/mes",
+    price: "",
+    per: "",
+    cta: "Agendar una llamada",
     featured: true,
     whatsapp: "Hola, quiero información del Sistema Integral de AdVibe.",
   },
@@ -54,7 +62,8 @@ export default function Services() {
 
         <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {groups.map((group, index) => (
-            <article key={group.title} className={`group relative flex flex-col rounded-[1.75rem] border p-8 transition duration-300 hover:-translate-y-1 sm:p-9 ${group.featured ? "border-lime-300/50 bg-[#0b171e] shadow-[0_24px_80px_-40px_rgba(120,217,79,.28)]" : "border-white/10 bg-white/[0.03] hover:border-lime-300/40"}`}>
+            <Reveal key={group.title} delay={index * 0.1} className="flex">
+            <article className={`group relative flex w-full flex-col rounded-[1.75rem] border p-8 transition duration-300 hover:-translate-y-2 hover:shadow-[0_30px_80px_-40px_rgba(120,217,79,.35)] sm:p-9 ${group.featured ? "border-lime-300/50 bg-[#0b171e] shadow-[0_24px_80px_-40px_rgba(120,217,79,.28)]" : "border-white/10 bg-white/[0.03] hover:border-lime-300/40"}`}>
               {group.featured && <span className="absolute right-5 top-5 rounded-full bg-lime-300 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-[#07101a]">Premium</span>}
               <div className="flex items-center justify-between">
                 <span className="text-3xl font-semibold tracking-[-0.06em] text-lime-300">0{index + 1}</span>
@@ -65,7 +74,7 @@ export default function Services() {
               <p className="mt-4 min-h-24 text-sm leading-7 text-slate-300">{group.description}</p>
               {group.price && (
                 <div className="mt-6 flex items-end gap-2">
-                  <span className="text-4xl font-bold tracking-[-0.06em] text-white">{group.price}</span>
+                  <span className={`${group.price.length > 10 ? "text-2xl" : "text-4xl"} font-bold tracking-[-0.06em] text-white`}>{group.price}</span>
                   {group.per && <span className="pb-1.5 text-sm text-slate-500">{group.per}</span>}
                 </div>
               )}
@@ -77,10 +86,11 @@ export default function Services() {
                   </li>
                 ))}
               </ul>}
-              <a href={`https://wa.me/593984966335?text=${encodeURIComponent(group.whatsapp)}`} target="_blank" rel="noreferrer" className="mt-9 inline-flex w-fit items-center text-sm font-semibold text-lime-300 transition hover:text-lime-200">
-                Me interesa <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
+              <a href={group.href ?? `https://wa.me/593984966335?text=${encodeURIComponent(group.whatsapp)}`} target={group.href ? undefined : "_blank"} rel="noreferrer" className={`mt-9 inline-flex w-fit items-center rounded-full px-5 py-3 text-sm font-semibold transition ${group.featured ? "bg-lime-400 text-[#07101a] hover:bg-lime-300" : "border border-white/15 text-lime-300 hover:border-lime-300/60 hover:text-lime-200"}`}>
+                {group.cta ?? "Me interesa"} <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
               </a>
             </article>
+            </Reveal>
           ))}
         </div>
 
