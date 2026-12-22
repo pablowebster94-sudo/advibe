@@ -5,6 +5,8 @@ import { homeReels } from "@/lib/reels";
 import ConversionStrategy from "@/components/ConversionStrategy";
 import ClientsMarquee from "@/components/ClientsMarquee";
 import Services from "@/components/Services";
+import CampaignResults from "@/components/CampaignResults";
+import SystemsUSA from "@/components/SystemsUSA";
 import Pricing from "@/components/Pricing";
 import AIShowcase from "@/components/AIShowcase";
 import Process from "@/components/Process";
@@ -29,8 +31,10 @@ export default function Home() {
         <ClientsMarquee />
         <ConversionStrategy />
         <Services />
-        <Pricing />
+        <CampaignResults />
         <Portfolio />
+        <SystemsUSA />
+        <Pricing />
         <Process />
         <AIShowcase />
         <Testimonials />

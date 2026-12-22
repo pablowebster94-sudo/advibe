@@ -48,12 +48,15 @@ export default function Portfolio() {
             <h3 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">Experiencias digitales que también hablan por tu marca.</h3>
             <p className="mt-5 text-base leading-7 text-slate-400 sm:text-lg">Estos son sitios reales desarrollados por AdVibe. Explora cada proyecto y visita su versión publicada.</p>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {[
               { name: "Paola Miguitama", type: "Marca personal · Sitio web", url: "https://paolamiguitama.com", initials: "PM", style: "from-rose-950 via-stone-900 to-black" },
               { name: "Étika", type: "Sitio web · Marca", url: "https://etika-rho.vercel.app", initials: "É", style: "from-emerald-950 via-slate-900 to-black" },
               { name: "AM Motorsport", type: "Automotriz · Sitio web", url: "https://am-motorsport.advibeagencia.com", initials: "AM", style: "from-red-950 via-zinc-900 to-black" },
               { name: "Melanie González Joyería", type: "Joyería · Tienda digital", url: "https://melany-gonzalez-joyeria.vercel.app", initials: "MG", style: "from-amber-950 via-stone-900 to-black" },
+              { name: "G3L Handyman Solutions", type: "Servicios · EE. UU. · Sitio web", url: "https://g3l-handyman.vercel.app", initials: "G3L", style: "from-sky-950 via-slate-900 to-black" },
+              { name: "AUREA", type: "Invitaciones digitales · Sitio web", url: "https://aurea.advibeagencia.com", initials: "AU", style: "from-yellow-950 via-stone-900 to-black" },
+              { name: "JC's Landscape & Masonry Design", type: "Paisajismo · EE. UU. · Demo de sitio", url: "https://jc-landscape-demo.advibeagencia.com", initials: "JC", style: "from-green-950 via-zinc-900 to-black" },
             ].map((site) => (
               <a key={site.name} href={site.url} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.025] transition duration-300 hover:-translate-y-1 hover:border-lime-300/40">
                 <div className={`relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-gradient-to-br ${site.style}`}>
