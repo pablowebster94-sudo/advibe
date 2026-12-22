@@ -3,20 +3,18 @@ const groups = [
     eyebrow: "Implementación",
     title: "Arranque de Captación",
     description: "Dejamos lista la base para que tu negocio empiece a captar clientes con anuncios y WhatsApp.",
-    items: ["INFORMACIÓN FALTANTE: qué incluye exactamente"],
+    items: [],
     price: "USD 390",
     per: "",
-    missing: true,
     whatsapp: "Hola, quiero información del Arranque de Captación de AdVibe.",
   },
   {
     eyebrow: "Automatización",
     title: "AdVibe WhatsApp Assistant",
     description: "Menús y respuestas automáticas en tu WhatsApp para que ningún cliente se quede esperando.",
-    items: ["Menús de opciones para tus clientes", "Respuestas automáticas a preguntas frecuentes", "INFORMACIÓN FALTANTE: precio y qué incluye"],
-    price: "Por definir",
+    items: ["Menús de opciones para tus clientes", "Respuestas automáticas a preguntas frecuentes"],
+    price: "",
     per: "",
-    missing: true,
     whatsapp: "Hola, quiero información del asistente de WhatsApp de AdVibe.",
   },
   {
@@ -26,17 +24,15 @@ const groups = [
     items: ["Inicial, Crecimiento y Profesional", "Facebook, Instagram y TikTok", "Gestión de campañas Meta Ads desde el plan Crecimiento"],
     price: "Desde USD 99",
     per: "/mes",
-    missing: false,
     whatsapp: "Hola, quiero información de los planes de redes de AdVibe.",
   },
   {
     eyebrow: "Solución empresarial",
     title: "Sistema Integral",
     description: "Contenido, Meta Ads, web y automatización trabajando juntos, con seguimiento cercano.",
-    items: ["Para empresas que quieren todo en un mismo sistema", "INFORMACIÓN FALTANTE: entregables del plan"],
+    items: ["Para empresas que quieren todo en un mismo sistema"],
     price: "USD 690",
     per: "/mes",
-    missing: true,
     featured: true,
     whatsapp: "Hola, quiero información del Sistema Integral de AdVibe.",
   },
@@ -67,18 +63,20 @@ export default function Services() {
               <p className="mt-8 text-[10px] font-semibold uppercase tracking-[0.24em] text-lime-300/80">{group.eyebrow}</p>
               <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white">{group.title}</h3>
               <p className="mt-4 min-h-24 text-sm leading-7 text-slate-300">{group.description}</p>
-              <div className="mt-6 flex items-end gap-2">
-                <span className="text-4xl font-bold tracking-[-0.06em] text-white">{group.price}</span>
-                {group.per && <span className="pb-1.5 text-sm text-slate-500">{group.per}</span>}
-              </div>
-              <ul className="mt-6 flex-1 space-y-3 border-t border-white/10 pt-6">
+              {group.price && (
+                <div className="mt-6 flex items-end gap-2">
+                  <span className="text-4xl font-bold tracking-[-0.06em] text-white">{group.price}</span>
+                  {group.per && <span className="pb-1.5 text-sm text-slate-500">{group.per}</span>}
+                </div>
+              )}
+              {group.items.length === 0 ? <div className="flex-1" /> : <ul className="mt-6 flex-1 space-y-3 border-t border-white/10 pt-6">
                 {group.items.map((item) => (
-                  <li key={item} className={`flex items-start gap-3 text-sm leading-6 ${item.startsWith("INFORMACIÓN FALTANTE") ? "rounded-lg border border-amber-300/40 bg-amber-300/10 px-3 py-2 text-amber-200" : "text-slate-400"}`}>
-                    {!item.startsWith("INFORMACIÓN FALTANTE") && <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lime-300" />}
+                  <li key={item} className="flex items-start gap-3 text-sm leading-6 text-slate-400">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lime-300" />
                     {item}
                   </li>
                 ))}
-              </ul>
+              </ul>}
               <a href={`https://wa.me/593984966335?text=${encodeURIComponent(group.whatsapp)}`} target="_blank" rel="noreferrer" className="mt-9 inline-flex w-fit items-center text-sm font-semibold text-lime-300 transition hover:text-lime-200">
                 Me interesa <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
               </a>
